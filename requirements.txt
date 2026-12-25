@@ -1,0 +1,22 @@
+# VKM03 副屏驱动原型依赖清单
+# 安装： python -m pip install -r requirements.txt
+# 均在本次开发中实测安装成功（Python 3.13）
+
+pyusb>=1.2.1          # USB bulk 通信（MIT/BSD 许可）
+pillow>=10.0          # 图像缩放/裁切（HPND 许可）
+numpy>=1.24           # RGB->UYVY 向量化转换（BSD-3-Clause）
+mss>=9.0              # 跨平台桌面抓屏（MIT 许可）
+psutil>=5.9           # 系统资源采集 CPU/内存/网络（BSD-3-Clause 许可，R3 监控模式）
+PySide6-Essentials>=6.6  # R5 GUI 配置界面（LGPLv3，动态链接，合规不污染交付）
+soundcard>=0.4.5      # R6 拾音灯 WASAPI loopback/麦克风采集（BSD-3-Clause；纯 cffi，无额外 DLL）
+# soundcard 自动带入 cffi（MIT）与 pycparser（BSD）；FFT 复用上面的 numpy
+# R8 未新增任何 pip 依赖：音量立方块/歌词渲染复用 numpy + Pillow；SMTC 读取用系统自带
+#   Windows PowerShell 5.1（WinRT 投影）；在线歌词用标准库 urllib 访问 LRCLIB（免费无 key）。
+# 仅打包 exe 时需要（build-only，不随运行时导入）：
+# pyinstaller>=6.0       # 单文件 exe 打包工具（GPLv2 with exception：其输出 exe 不受 GPL 约束）
+
+# 系统级前置（已随 Myth.cool 安装，无需 pip）：
+#   C:\Windows\System32\libusb0.dll
+#   C:\Windows\System32\drivers\libusb0.sys
+#   MI_03 接口必须绑定 libusb-win32（设备管理器显示为 libusb-win32 device）
+#   若不是，可用 Zadig 选择 libusb-win32 驱动重新安装该接口。
